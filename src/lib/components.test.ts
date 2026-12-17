@@ -6,7 +6,8 @@ import SuiteBar from './SuiteBar.svelte';
 import TrendChart from './TrendChart.svelte';
 import { spreadLabels, type Series } from './chart.js';
 import { freshness, type IssueCardData } from './card.js';
-import { suiteHref } from './links.js';
+import { reportHref, suiteHref } from './links.js';
+import ReportProblem from './ReportProblem.svelte';
 
 const card: IssueCardData = {
 	version: 1,
@@ -58,6 +59,34 @@ describe('suiteHref', () => {
 			'https://datamap.uk/?area=W06000015&issue=nhs'
 		);
 		expect(suiteHref('https://pollmap.uk/', {})).toBe('https://pollmap.uk/');
+	});
+});
+
+describe('reportHref', () => {
+	const at = { page: 'https://pollmap.uk/issues/nhs?lines=all', figure: 'Trust on the NHS · BMG' };
+
+	it('prefills a GitHub issue form with the page and figure', () => {
+		const url = new URL(reportHref('https://github.com/o/r/issues/new?template=problem.yml', at));
+		expect(url.searchParams.get('template')).toBe('problem.yml');
+		expect(url.searchParams.get('page')).toBe(at.page);
+		expect(url.searchParams.get('figure')).toBe(at.figure);
+	});
+
+	it('prefills a mail subject and body', () => {
+		const href = reportHref('mailto:reports@example.org', at);
+		expect(href.startsWith('mailto:reports@example.org?')).toBe(true);
+		const q = new URLSearchParams(href.split('?')[1]);
+		expect(q.get('subject')).toBe('Problem on https://pollmap.uk/issues/nhs?lines=all');
+		expect(q.get('body')).toContain('Figure: Trust on the NHS · BMG');
+	});
+});
+
+describe('ReportProblem', () => {
+	it('links to the form with the page in it', async () => {
+		const { container, getByRole } = render(ReportProblem, { to: 'mailto:r@example.org', page: 'https://pollmap.uk/' });
+		const a = getByRole('link', { name: 'Report a problem' });
+		expect(a.getAttribute('href')).toContain('pollmap.uk');
+		expect(await axeViolations(container)).toEqual([]);
 	});
 });
 
