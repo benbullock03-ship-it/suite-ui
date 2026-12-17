@@ -1,0 +1,241 @@
+/* Values copied from datamap.uk frontend/src/app.css (see docs/design-tokens.md).
+   Dark mode: data-theme="dark", or the system setting when no data-theme is set. */
+:root {
+	--color-brand-accent: #7A2233;
+	--color-brand-accent-dark: #5B1927;
+	--color-accent-text: var(--color-brand-accent);
+	--color-slate: #16191C;
+	--color-slate-mid: #4A5560;
+	--color-slate-light: #ffffff;
+	--color-border: #C7C9C4;
+	--color-rule-strong: #4A5560;
+	--color-muted: #5A6570;
+	--color-muted-bg: #F1F0EC;
+	--color-muted-fg: #414B55;
+	--color-link: #7A2233;
+	--color-link-hover: #5B1927;
+	--color-panel-bg: #ffffff;
+	--color-panel-bg-alt: #F1F0EC;
+	--color-tooltip-bg: #ffffff;
+	--color-tooltip-border: var(--color-border);
+	--color-text-on-primary: #ffffff;
+	--color-selected-bg: #16191C;
+	--color-selected-fg: #ffffff;
+	--color-warning: #A65B00;
+	--color-warning-bg: #fef3c7;
+	--color-warning-fg: #92400e;
+
+	--color-focus-ring: #E8590C;
+	--color-focus-ring-on-dark: #E8590C;
+
+	--color-panel-dark: #15181B;
+	--color-panel-dark-elevated: #1D2024;
+	--ink-0: var(--color-panel-dark);
+	--ink-1: var(--color-panel-dark-elevated);
+	--ink-fg: #f2f4f5;
+
+	--color-cat-pop: #597DA6;
+	--color-cat-econ: #A37043;
+	--color-cat-health: #B75E8F;
+	--color-cat-housing: #937939;
+	--color-cat-edu: #42857D;
+	--color-cat-lang: #8872AC;
+	--color-cat-depriv: #B36842;
+	--color-cat-environ: #54874F;
+	--color-cat-crime: #AB6969;
+	--color-cat-transport: #508395;
+	--color-cat-other: #737A87;
+	--color-cat-housing-line: #937939;
+	--color-cat-crime-line: #AB6969;
+	--color-cat-pop-fg: #3F6692;
+	--color-cat-econ-fg: #84542A;
+	--color-cat-health-fg: #9C4677;
+	--color-cat-housing-fg: #725B22;
+	--color-cat-edu-fg: #2B6E66;
+	--color-cat-lang-fg: #7250AA;
+	--color-cat-depriv-fg: #934D2A;
+	--color-cat-environ-fg: #366831;
+	--color-cat-crime-fg: #9E4747;
+	--color-cat-transport-fg: #346779;
+	--color-cat-other-fg: #546078;
+
+	--party-lab: #E4003B;
+	--party-con: #0087DC;
+	--party-ld: #F59A1B;
+	--party-reform: #12B6CF;
+	--party-green: #02A95B;
+	--party-scot-green: #00733D;
+	--party-snp: #D9BC00;
+	--party-plaid: #00626E;
+	--party-ind: #8E6C8A;
+	--party-speaker: #2B2B2B;
+	--party-other: #B4B4B4;
+
+	--font-sans: 'DM Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+	--font-serif: 'Lora', Georgia, serif;
+	--font-display: var(--font-serif);
+
+	--space-1: 0.5rem;
+	--space-2: 1rem;
+	--space-3: 1.5rem;
+	--space-4: 2rem;
+	--space-5: 3rem;
+	--space-6: 4rem;
+
+	--text-xs: 0.75rem;
+	--text-sm: 0.85rem;
+	--text-base: 0.95rem;
+	--text-lg: 1.15rem;
+	--text-subhead: 1.35rem;
+	--text-xl: clamp(1.6rem, 3.2vw, 2.6rem);
+	--text-2xl: clamp(2rem, 5vw, 3.5rem);
+
+	--radius-sm: 4px;
+	--radius-md: 6px;
+	--radius-lg: 8px;
+	--radius-card: 12px;
+	--radius-pill: 100px;
+
+	--duration-fast: 150ms;
+	--duration-base: 250ms;
+	--duration-slow: 400ms;
+
+	/* Not from datamap: each site's own accent. pollmap's is set below. */
+	--color-site-accent: var(--color-brand-accent);
+	--color-site-accent-fg: var(--color-text-on-primary);
+}
+
+:root[data-site='polls'] {
+	--color-site-accent: #3B3D8F;
+	--color-site-accent-fg: #ffffff;
+	--color-link: #3B3D8F;
+	--color-link-hover: #2A2C6B;
+	--color-accent-text: #3B3D8F;
+}
+
+:root[data-theme='dark'] {
+	--color-brand-accent: #E3B84F;
+	--color-brand-accent-dark: #C4931F;
+	--color-text-on-primary: #16191C;
+	--color-slate: #ffffff;
+	--color-slate-mid: #C9CDD2;
+	--color-slate-light: #15181B;
+	--color-border: rgba(255, 255, 255, 0.14);
+	--color-rule-strong: rgba(255, 255, 255, 0.26);
+	--color-muted: #AEB4BA;
+	--color-muted-bg: rgba(255, 255, 255, 0.08);
+	--color-muted-fg: #AEB4BA;
+	--color-selected-bg: #3A3F45;
+	--color-selected-fg: #ffffff;
+	--color-link: var(--color-brand-accent);
+	--color-link-hover: #F0D283;
+	--color-accent-text: var(--color-brand-accent);
+	--color-panel-bg: #1D2024;
+	--color-panel-bg-alt: rgba(255, 255, 255, 0.045);
+	--color-tooltip-bg: #1D2024;
+	--color-tooltip-border: rgba(255, 255, 255, 0.16);
+	--color-warning-bg: rgba(240, 192, 120, 0.12);
+	--color-warning-fg: #f0c078;
+	--color-focus-ring: #E8590C;
+	--color-cat-pop-fg: #7398C2;
+	--color-cat-econ-fg: #BF8A5C;
+	--color-cat-health-fg: #D277A8;
+	--color-cat-housing-fg: #AC9252;
+	--color-cat-edu-fg: #5EA098;
+	--color-cat-lang-fg: #A18BC6;
+	--color-cat-depriv-fg: #CF815B;
+	--color-cat-environ-fg: #6EA269;
+	--color-cat-crime-fg: #C78382;
+	--color-cat-transport-fg: #699DAF;
+	--color-cat-other-fg: #8E95A2;
+	--party-lab: #F0204F;
+	--party-con: #2E9BE6;
+	--party-ld: #FAA61A;
+	--party-reform: #12B6CF;
+	--party-green: #02A95B;
+	--party-scot-green: #1F7A45;
+	--party-snp: #FDF38E;
+	--party-plaid: #1B7F99;
+	--party-ind: #A88AA4;
+	--party-speaker: #E6E6E6;
+	--party-other: #7A7A7A;
+	--color-site-accent: var(--color-brand-accent);
+}
+
+:root[data-theme='dark'][data-site='polls'] {
+	--color-site-accent: #A9ABF2;
+	--color-site-accent-fg: #16191C;
+	--color-link: #A9ABF2;
+	--color-link-hover: #CDCEF8;
+	--color-accent-text: #A9ABF2;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme]) {
+		--color-brand-accent: #E3B84F;
+		--color-brand-accent-dark: #C4931F;
+		--color-text-on-primary: #16191C;
+		--color-slate: #ffffff;
+		--color-slate-mid: #C9CDD2;
+		--color-slate-light: #15181B;
+		--color-border: rgba(255, 255, 255, 0.14);
+		--color-rule-strong: rgba(255, 255, 255, 0.26);
+		--color-muted: #AEB4BA;
+		--color-muted-bg: rgba(255, 255, 255, 0.08);
+		--color-muted-fg: #AEB4BA;
+		--color-selected-bg: #3A3F45;
+		--color-selected-fg: #ffffff;
+		--color-link: var(--color-brand-accent);
+		--color-link-hover: #F0D283;
+		--color-accent-text: var(--color-brand-accent);
+		--color-panel-bg: #1D2024;
+		--color-panel-bg-alt: rgba(255, 255, 255, 0.045);
+		--color-tooltip-bg: #1D2024;
+		--color-tooltip-border: rgba(255, 255, 255, 0.16);
+		--color-warning-bg: rgba(240, 192, 120, 0.12);
+		--color-warning-fg: #f0c078;
+		--color-focus-ring: #E8590C;
+		--color-cat-pop-fg: #7398C2;
+		--color-cat-econ-fg: #BF8A5C;
+		--color-cat-health-fg: #D277A8;
+		--color-cat-housing-fg: #AC9252;
+		--color-cat-edu-fg: #5EA098;
+		--color-cat-lang-fg: #A18BC6;
+		--color-cat-depriv-fg: #CF815B;
+		--color-cat-environ-fg: #6EA269;
+		--color-cat-crime-fg: #C78382;
+		--color-cat-transport-fg: #699DAF;
+		--color-cat-other-fg: #8E95A2;
+		--party-lab: #F0204F;
+		--party-con: #2E9BE6;
+		--party-ld: #FAA61A;
+		--party-reform: #12B6CF;
+		--party-green: #02A95B;
+		--party-scot-green: #1F7A45;
+		--party-snp: #FDF38E;
+		--party-plaid: #1B7F99;
+		--party-ind: #A88AA4;
+		--party-speaker: #E6E6E6;
+		--party-other: #7A7A7A;
+		--color-site-accent: var(--color-brand-accent);
+	}
+	:root:not([data-theme])[data-site='polls'] {
+		--color-site-accent: #A9ABF2;
+		--color-site-accent-fg: #16191C;
+		--color-link: #A9ABF2;
+		--color-link-hover: #CDCEF8;
+		--color-accent-text: #A9ABF2;
+	}
+}
+
+.cat-pop       { --cat-color: var(--color-cat-pop);       --cat-fg: var(--color-cat-pop-fg);       --cat-line: var(--color-cat-pop-line, var(--color-cat-pop)); }
+.cat-econ      { --cat-color: var(--color-cat-econ);      --cat-fg: var(--color-cat-econ-fg);      --cat-line: var(--color-cat-econ-line, var(--color-cat-econ)); }
+.cat-health    { --cat-color: var(--color-cat-health);    --cat-fg: var(--color-cat-health-fg);    --cat-line: var(--color-cat-health-line, var(--color-cat-health)); }
+.cat-housing   { --cat-color: var(--color-cat-housing);   --cat-fg: var(--color-cat-housing-fg);   --cat-line: var(--color-cat-housing-line, var(--color-cat-housing)); }
+.cat-edu       { --cat-color: var(--color-cat-edu);       --cat-fg: var(--color-cat-edu-fg);       --cat-line: var(--color-cat-edu-line, var(--color-cat-edu)); }
+.cat-lang      { --cat-color: var(--color-cat-lang);      --cat-fg: var(--color-cat-lang-fg);      --cat-line: var(--color-cat-lang-line, var(--color-cat-lang)); }
+.cat-depriv    { --cat-color: var(--color-cat-depriv);    --cat-fg: var(--color-cat-depriv-fg);    --cat-line: var(--color-cat-depriv-line, var(--color-cat-depriv)); }
+.cat-environ   { --cat-color: var(--color-cat-environ);   --cat-fg: var(--color-cat-environ-fg);   --cat-line: var(--color-cat-environ-line, var(--color-cat-environ)); }
+.cat-crime     { --cat-color: var(--color-cat-crime);     --cat-fg: var(--color-cat-crime-fg);     --cat-line: var(--color-cat-crime-line, var(--color-cat-crime)); }
+.cat-transport { --cat-color: var(--color-cat-transport); --cat-fg: var(--color-cat-transport-fg); --cat-line: var(--color-cat-transport-line, var(--color-cat-transport)); }
+.cat-other     { --cat-color: var(--color-cat-other);     --cat-fg: var(--color-cat-other-fg);     --cat-line: var(--color-cat-other-line, var(--color-cat-other)); }
