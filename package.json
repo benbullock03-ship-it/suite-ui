@@ -23,7 +23,8 @@
 			"types": "./dist/index.d.ts",
 			"svelte": "./dist/index.js"
 		},
-		"./tokens.css": "./dist/tokens.css"
+		"./tokens.css": "./dist/tokens.css",
+		"./issues.json": "./dist/issues.json"
 	},
 	"peerDependencies": {
 		"svelte": "^5.0.0"

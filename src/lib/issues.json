@@ -1,0 +1,116 @@
+{
+	"version": 1,
+	"approved": null,
+	"issues": [
+		{
+			"slug": "nhs",
+			"name_en": "NHS",
+			"name_cy": "GIG",
+			"pollmap_topics": ["Health and social care"],
+			"datamap": { "uk": ["Health"], "cymru": ["Health"] },
+			"siambr_keywords": {
+				"en": ["NHS", "hospital", "waiting list", "waiting times", "GP", "ambulance", "health board"],
+				"cy": ["GIG", "ysbyty", "rhestr aros", "amseroedd aros", "meddygon teulu", "ambiwlans", "bwrdd iechyd"]
+			}
+		},
+		{
+			"slug": "cost-of-living",
+			"name_en": "Cost of living",
+			"name_cy": "Costau byw",
+			"pollmap_topics": ["Economy and cost of living"],
+			"datamap": { "uk": ["Economy & Work", "Deprivation"], "cymru": ["Economy & Work", "Deprivation"] },
+			"siambr_keywords": {
+				"en": ["cost of living", "energy bills", "foodbank", "child poverty", "fuel poverty"],
+				"cy": ["costau byw", "biliau ynni", "banciau bwyd", "tlodi plant", "tlodi tanwydd"]
+			}
+		},
+		{
+			"slug": "housing",
+			"name_en": "Housing",
+			"name_cy": "Tai",
+			"pollmap_topics": ["Housing"],
+			"datamap": { "uk": ["Housing"], "cymru": ["Housing"] },
+			"siambr_keywords": {
+				"en": ["housing", "homelessness", "social housing", "affordable homes", "rent"],
+				"cy": ["tai", "digartrefedd", "tai cymdeithasol", "tai fforddiadwy", "rhent"]
+			}
+		},
+		{
+			"slug": "immigration",
+			"name_en": "Immigration",
+			"name_cy": "Mewnfudo",
+			"pollmap_topics": ["Immigration and asylum"],
+			"datamap": { "uk": ["Population & Demographics"], "cymru": ["Population & Demographics"] },
+			"siambr_keywords": {
+				"en": ["immigration", "migration", "asylum", "refugee", "nation of sanctuary"],
+				"cy": ["mewnfudo", "mudo", "lloches", "ffoadur", "cenedl noddfa"]
+			}
+		},
+		{
+			"slug": "economy",
+			"name_en": "Economy",
+			"name_cy": "Yr economi",
+			"pollmap_topics": ["Economy and cost of living", "Tax and public spending"],
+			"datamap": { "uk": ["Economy & Work"], "cymru": ["Economy & Work"] },
+			"siambr_keywords": {
+				"en": ["economy", "jobs", "wages", "business rates", "budget", "investment"],
+				"cy": ["economi", "swyddi", "cyflogau", "ardrethi busnes", "cyllideb", "buddsoddiad"]
+			}
+		},
+		{
+			"slug": "crime",
+			"name_en": "Crime",
+			"name_cy": "Troseddu",
+			"pollmap_topics": ["Crime and justice"],
+			"datamap": { "uk": ["Crime & Safety"], "cymru": ["Crime & Safety"] },
+			"siambr_keywords": {
+				"en": ["crime", "police", "policing", "antisocial behaviour", "justice"],
+				"cy": ["trosedd", "heddlu", "plismona", "ymddygiad gwrthgymdeithasol", "cyfiawnder"]
+			}
+		},
+		{
+			"slug": "climate",
+			"name_en": "Climate",
+			"name_cy": "Yr hinsawdd",
+			"pollmap_topics": ["Climate and energy"],
+			"datamap": { "uk": ["Environment & Well-being"], "cymru": ["Life & Environment"] },
+			"siambr_keywords": {
+				"en": ["climate", "net zero", "emissions", "flooding", "renewable energy"],
+				"cy": ["hinsawdd", "sero net", "allyriadau", "llifogydd", "ynni adnewyddadwy"]
+			}
+		},
+		{
+			"slug": "education",
+			"name_en": "Education",
+			"name_cy": "Addysg",
+			"pollmap_topics": ["Education"],
+			"datamap": { "uk": ["Education"], "cymru": ["Education"] },
+			"siambr_keywords": {
+				"en": ["education", "schools", "teachers", "pupils", "university", "further education"],
+				"cy": ["addysg", "ysgolion", "athrawon", "disgyblion", "prifysgol", "addysg bellach"]
+			}
+		},
+		{
+			"slug": "defence",
+			"name_en": "Defence",
+			"name_cy": "Amddiffyn",
+			"pollmap_topics": ["Defence and foreign affairs"],
+			"datamap": { "uk": [], "cymru": [] },
+			"siambr_keywords": {
+				"en": ["defence", "armed forces", "veterans", "Ukraine", "military"],
+				"cy": ["amddiffyn", "lluoedd arfog", "cyn-filwyr", "Wcráin", "milwrol"]
+			}
+		},
+		{
+			"slug": "europe",
+			"name_en": "Europe",
+			"name_cy": "Ewrop",
+			"pollmap_topics": ["Europe and the EU"],
+			"datamap": { "uk": [], "cymru": [] },
+			"siambr_keywords": {
+				"en": ["European Union", "Brexit", "EU", "Erasmus", "single market"],
+				"cy": ["Undeb Ewropeaidd", "Brexit", "Ewrop", "Erasmus"]
+			}
+		}
+	]
+}
