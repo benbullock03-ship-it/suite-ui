@@ -1,6 +1,6 @@
 {
 	"name": "suite-ui",
-	"version": "0.3.0",
+	"version": "0.3.1",
 	"private": true,
 	"description": "Shared tokens, top bar, issue card, chart primitives and issue list for datamap, pollmap and Siambr",
 	"type": "module",
@@ -24,6 +24,7 @@
 			"svelte": "./dist/index.js"
 		},
 		"./tokens.css": "./dist/tokens.css",
+		"./fonts.css": "./dist/fonts.css",
 		"./issues.json": "./dist/issues.json"
 	},
 	"peerDependencies": {

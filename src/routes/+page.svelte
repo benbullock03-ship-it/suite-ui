@@ -1,4 +1,5 @@
 <script lang="ts">
+	import '$lib/fonts.css';
 	import '$lib/tokens.css';
 	import {
 		HeadlineFigures,
@@ -158,7 +159,8 @@
 	}
 	h1,
 	h2 {
-		font-family: var(--font-serif);
+		font-family: var(--font-display);
+		font-weight: 700;
 	}
 	.hexes {
 		width: 100%;

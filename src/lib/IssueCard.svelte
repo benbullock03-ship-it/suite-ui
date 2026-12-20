@@ -56,8 +56,9 @@
 		gap: var(--space-1);
 	}
 	.name {
-		font-family: var(--font-serif);
+		font-family: var(--font-display);
 		font-size: var(--text-lg);
+		font-weight: 600;
 		margin: 0;
 	}
 	.name a {

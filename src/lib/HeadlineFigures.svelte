@@ -38,7 +38,7 @@
 		grid-template-columns: repeat(auto-fit, minmax(6.25rem, 1fr));
 		gap: var(--space-3) var(--space-2);
 		margin: 0;
-		font-family: var(--font-sans);
+		font-family: var(--font-display);
 		/* Proportional, never monospace: these are read as numbers, not compared down a column. */
 		font-variant-numeric: lining-nums proportional-nums;
 	}

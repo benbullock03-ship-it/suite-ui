@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 const css = readFileSync('src/lib/tokens.css', 'utf8');
@@ -66,6 +66,16 @@ describe('tokens', () => {
 		['--color-accent-text', '--color-panel-bg'],
 		['--ink-fg', '--color-panel-dark']
 	];
+	it('sets display and mono in self-hosted Geist, with no Lora left', () => {
+		const fonts = readFileSync('src/lib/fonts.css', 'utf8');
+		for (const [, file] of fonts.matchAll(/url\('\.\/([^']+)'\)/g)) expect(existsSync(`src/lib/${file}`), file).toBe(true);
+		expect(fonts).toContain("font-family: 'Geist';");
+		expect(fonts).toContain("font-family: 'Geist Mono';");
+		expect(light['--font-display']).toMatch(/^'Geist',/);
+		expect(light['--font-mono']).toMatch(/^'Geist Mono',/);
+		expect(css + doc).not.toMatch(/Lora|JetBrains/);
+	});
+
 	it('ink text tints clear 4.5:1 on both rail surfaces', () => {
 		for (const fg of ['--ink-fg-2', '--ink-fg-3']) {
 			for (const bg of ['--color-panel-dark', '--color-panel-dark-elevated']) {

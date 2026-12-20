@@ -109,10 +109,22 @@ datamap.uk's `app.css` so the rail looks the same on every suite site.
 `--ink-fg-2` and `--ink-fg-3` are measured over both rail surfaces in
 `tokens.test.ts` (4.5:1 floor). `--ink-fg-4` is not text and is not measured.
 
-`--font-mono` is for codes and periods only. A figure meant to be read
-(`HeadlineFigures`) uses the sans with `proportional-nums`; tabular numerals
-belong only in columns compared down the page. `--tap-min` (44px) is the
-smallest hit area for rail controls.
+`--tap-min` (44px) is the smallest hit area for rail controls.
+
+## Type (suite-ui v0.3.1, owner's ruling 20 Dec 2026)
+
+| token | face | for |
+|---|---|---|
+| `--font-display` | Geist, 600 to 700 | headlines, site names, rail titles, `HeadlineFigures` |
+| `--font-sans` | DM Sans | body and UI text |
+| `--font-mono` | Geist Mono | codes and periods only |
+| `--font-serif` | alias of `--font-display` | deprecated; kept so sites that still read it get Geist |
+
+Geist and Geist Mono are self-hosted (SIL OFL 1.1): import
+`suite-ui/fonts.css` once, beside `suite-ui/tokens.css`. DM Sans is still
+loaded by each site. A figure meant to be read (`HeadlineFigures`) uses Geist
+with `proportional-nums`, never the mono; tabular numerals belong only in
+columns compared down the page.
 
 ## What the suite does not measure
 

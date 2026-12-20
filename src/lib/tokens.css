@@ -82,10 +82,12 @@
 	--party-other: #B4B4B4;
 
 	--font-sans: 'DM Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
-	--font-serif: 'Lora', Georgia, serif;
-	--font-display: var(--font-serif);
-	/* Codes and periods only; figures meant to be read use the sans with proportional numerals. */
-	--font-mono: 'JetBrains Mono', 'Consolas', ui-monospace, monospace;
+	/* Geist and Geist Mono load from suite-ui/fonts.css. Headlines set 600 to 700. */
+	--font-display: 'Geist', 'Segoe UI', system-ui, -apple-system, sans-serif;
+	/* Deprecated alias: the serif was retired (owner, 20 Dec 2026); sites still reading it get Geist. */
+	--font-serif: var(--font-display);
+	/* Codes and periods only; figures meant to be read use Geist with proportional numerals. */
+	--font-mono: 'Geist Mono', 'Consolas', ui-monospace, monospace;
 
 	--tap-min: 44px;
 
