@@ -1,6 +1,6 @@
 {
 	"name": "suite-ui",
-	"version": "0.3.2",
+	"version": "0.3.3",
 	"private": true,
 	"description": "Shared tokens, top bar, issue card, chart primitives and issue list for datamap, pollmap and Siambr",
 	"type": "module",

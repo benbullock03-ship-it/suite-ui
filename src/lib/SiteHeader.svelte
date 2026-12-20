@@ -13,13 +13,15 @@
 		links: NavLink[];
 		/** The href of the section on screen. */
 		current?: string;
+		/** The site's logo, e.g. "/favicon.svg"; without one the name carries the accent square. */
+		mark?: string;
 	}
 
-	let { name, href = '/', links, current }: Props = $props();
+	let { name, href = '/', links, current, mark }: Props = $props();
 </script>
 
 <header class="site-header">
-	<a class="name" {href}>{name}</a>
+	<a class="name" class:has-mark={mark} {href}>{#if mark}<img class="mark" src={mark} alt="" width="28" height="28" />{/if}{name}</a>
 	<nav aria-label={name}>
 		<ul>
 			{#each links as link (link.href)}
@@ -59,6 +61,15 @@
 		margin-right: 0.625rem;
 		border-radius: 2px;
 		background: var(--color-site-accent);
+	}
+	.name.has-mark::before {
+		content: none;
+	}
+	.mark {
+		flex: none;
+		width: 1.75rem;
+		height: 1.75rem;
+		margin-right: 0.5rem;
 	}
 	ul {
 		display: flex;
