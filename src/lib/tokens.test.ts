@@ -30,6 +30,11 @@ function contrast(a: string, b: string): number {
 	const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
 	return (hi + 0.05) / (lo + 0.05);
 }
+/** An `rgba()` laid over an opaque hex, as hex. */
+function blend(rgba: string, under: string): string {
+	const [r, g, b, a] = rgba.match(/[\d.]+/g)!.map(Number);
+	return '#' + [r, g, b].map((c, i) => Math.round(c * a + rgb(under)[i] * 255 * (1 - a)).toString(16).padStart(2, '0')).join('');
+}
 function resolve(t: Record<string, string>, name: string): string {
 	let v = t[name];
 	while (v?.startsWith('var(')) v = t[v.slice(4, -1)];
@@ -61,6 +66,14 @@ describe('tokens', () => {
 		['--color-accent-text', '--color-panel-bg'],
 		['--ink-fg', '--color-panel-dark']
 	];
+	it('ink text tints clear 4.5:1 on both rail surfaces', () => {
+		for (const fg of ['--ink-fg-2', '--ink-fg-3']) {
+			for (const bg of ['--color-panel-dark', '--color-panel-dark-elevated']) {
+				expect(contrast(blend(light[fg], resolve(light, bg)), resolve(light, bg)), `${fg} on ${bg}`).toBeGreaterThanOrEqual(4.5);
+			}
+		}
+	});
+
 	for (const [theme, t] of Object.entries({ light, dark, pollsLight, pollsDark })) {
 		it(`text clears 4.5:1 in ${theme}`, () => {
 			for (const [fg, bg] of textPairs) {

@@ -91,6 +91,29 @@ moved along its own lightness axis until it clears 3:1 against both panels,
 which is why neither needs a per-theme override. All ten are measured in both
 themes by the contrast suite.
 
+## The map rail's ink register (suite-ui v0.3.0)
+
+`MapRail` sits on `--ink-0` / `--ink-1`, dark in both themes, so its text and
+rules are white at fixed alphas rather than themed colours. They match
+datamap.uk's `app.css` so the rail looks the same on every suite site.
+
+| token | value | for |
+|---|---|---|
+| `--ink-fg-2` | white at 72% | secondary text, the period in the rail meta |
+| `--ink-fg-3` | white at 58% | labels, placeholders, the source line |
+| `--ink-fg-4` | white at 40% | the sheet grip and scrollbar thumb only, never text |
+| `--ink-rule` / `--ink-rule-strong` | white at 9% / 18% | hairlines / edges and field borders |
+| `--ink-field` / `--ink-field-hover` | white at 5% / 9% | input and row fills |
+| `--ink-shadow-pop` | `0 10px 28px -6px` black 60% | the phone sheet and the collapsed button |
+
+`--ink-fg-2` and `--ink-fg-3` are measured over both rail surfaces in
+`tokens.test.ts` (4.5:1 floor). `--ink-fg-4` is not text and is not measured.
+
+`--font-mono` is for codes and periods only. A figure meant to be read
+(`HeadlineFigures`) uses the sans with `proportional-nums`; tabular numerals
+belong only in columns compared down the page. `--tap-min` (44px) is the
+smallest hit area for rail controls.
+
 ## What the suite does not measure
 
 Stated here as well as in the test file, because partial coverage that reads as
