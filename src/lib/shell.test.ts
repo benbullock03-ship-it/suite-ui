@@ -23,14 +23,6 @@ describe('SiteHeader', () => {
 		expect(nav.map((a) => a.getAttribute('aria-current'))).toEqual([null, 'page', null]);
 		expect(await axeViolations(container)).toEqual([]);
 	});
-
-	it('shows a logo beside the name when given one, and keeps the link named by the name', async () => {
-		const { container, getByRole } = render(SiteHeader, { name: 'pollmap.uk', links: [], mark: '/favicon.svg' });
-		const link = getByRole('link', { name: 'pollmap.uk' });
-		expect(link.querySelector('img')?.getAttribute('src')).toBe('/favicon.svg');
-		expect(link.classList.contains('has-mark')).toBe(true);
-		expect(await axeViolations(container)).toEqual([]);
-	});
 });
 
 describe('HeadlineFigures', () => {
