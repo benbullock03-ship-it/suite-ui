@@ -126,6 +126,22 @@ loaded by each site. A figure meant to be read (`HeadlineFigures`) uses Geist
 with `proportional-nums`, never the mono; tabular numerals belong only in
 columns compared down the page.
 
+## pollmap's accent (suite-ui v0.3.2, owner's ruling 20 Dec 2026)
+
+pollmap (`data-site="polls"`) is ink plus one neutral accent, a muted
+slate-teal for links, the active nav and buttons. It replaces indigo #3B3D8F
+(light) and #A9ABF2 (dark). Party colours stay the only loud colours, and
+they live in the data: the accent stays well below Reform UK's #12B6CF in
+saturation (0.55 and 0.36 against 0.84) so the two never read as one.
+
+| theme | `--color-site-accent`, `--color-link`, `--color-accent-text` | hover | text on it |
+|---|---|---|---|
+| light | #1F5F6B (7.22:1 on white) | #174A53 | #ffffff (7.22:1) |
+| dark | #8CC0C9 (8.17:1 on #1D2024) | #B4D6DC | #16191C (8.82:1) |
+
+`tokens.test.ts` holds it to hue 180 to 200, saturation at most 0.6, and
+4.5:1 both ways in each theme.
+
 ## What the suite does not measure
 
 Stated here as well as in the test file, because partial coverage that reads as

@@ -84,6 +84,25 @@ describe('tokens', () => {
 		}
 	});
 
+	// Owner ruling 20 Dec 2026: pollmap is ink plus a muted slate-teal; Reform UK's #12B6CF (sat ~0.84) stays the loud one.
+	it('pollmap accent is a muted slate-teal that clears 4.5:1 in both themes', () => {
+		for (const [theme, t] of Object.entries({ pollsLight, pollsDark })) {
+			const accent = resolve(t, '--color-site-accent');
+			const [r, g, b] = rgb(accent);
+			const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2;
+			const sat = (max - min) / (1 - Math.abs(2 * l - 1));
+			const d = max - min;
+			const hue = max === r ? (60 * ((g - b) / d) + 360) % 360 : max === g ? 60 * ((b - r) / d + 2) : 60 * ((r - g) / d + 4);
+			expect(hue, `${theme} hue of ${accent}`).toBeGreaterThanOrEqual(180);
+			expect(hue, `${theme} hue of ${accent}`).toBeLessThanOrEqual(200);
+			expect(sat, `${theme} saturation of ${accent}`).toBeLessThanOrEqual(0.6);
+			for (const token of ['--color-link', '--color-accent-text']) expect(resolve(t, token)).toBe(accent);
+			expect(contrast(accent, resolve(t, '--color-panel-bg')), `${theme} accent on panel`).toBeGreaterThanOrEqual(4.5);
+			expect(contrast(resolve(t, '--color-site-accent-fg'), accent), `${theme} fg on accent`).toBeGreaterThanOrEqual(4.5);
+		}
+		expect(resolve(pollsLight, '--color-site-accent-fg')).toBe('#ffffff');
+	});
+
 	for (const [theme, t] of Object.entries({ light, dark, pollsLight, pollsDark })) {
 		it(`text clears 4.5:1 in ${theme}`, () => {
 			for (const [fg, bg] of textPairs) {

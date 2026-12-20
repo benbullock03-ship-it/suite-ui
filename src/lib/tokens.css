@@ -122,11 +122,11 @@
 }
 
 :root[data-site='polls'] {
-	--color-site-accent: #3B3D8F;
+	--color-site-accent: #1F5F6B;
 	--color-site-accent-fg: #ffffff;
-	--color-link: #3B3D8F;
-	--color-link-hover: #2A2C6B;
-	--color-accent-text: #3B3D8F;
+	--color-link: #1F5F6B;
+	--color-link-hover: #174A53;
+	--color-accent-text: #1F5F6B;
 }
 
 :root[data-theme='dark'] {
@@ -179,11 +179,11 @@
 }
 
 :root[data-theme='dark'][data-site='polls'] {
-	--color-site-accent: #A9ABF2;
+	--color-site-accent: #8CC0C9;
 	--color-site-accent-fg: #16191C;
-	--color-link: #A9ABF2;
-	--color-link-hover: #CDCEF8;
-	--color-accent-text: #A9ABF2;
+	--color-link: #8CC0C9;
+	--color-link-hover: #B4D6DC;
+	--color-accent-text: #8CC0C9;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -236,11 +236,11 @@
 		--color-site-accent: var(--color-brand-accent);
 	}
 	:root:not([data-theme])[data-site='polls'] {
-		--color-site-accent: #A9ABF2;
+		--color-site-accent: #8CC0C9;
 		--color-site-accent-fg: #16191C;
-		--color-link: #A9ABF2;
-		--color-link-hover: #CDCEF8;
-		--color-accent-text: #A9ABF2;
+		--color-link: #8CC0C9;
+		--color-link-hover: #B4D6DC;
+		--color-accent-text: #8CC0C9;
 	}
 }
 
